@@ -183,6 +183,7 @@ classDiagram
         +cetakLaporanPeminjaman() void
         +cetakLaporanPengembalian() void
         +cetakLaporanKeterlambatan() void
+        +tampilkanBarangTersedia() void
     }
 
     Authenticatable <|.. Pengguna
