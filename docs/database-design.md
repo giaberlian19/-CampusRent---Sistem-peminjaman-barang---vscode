@@ -40,83 +40,149 @@ classDiagram
 
     class Pengguna {
         <<abstract>>
-        #String IdPengguna
-        #nama
-        #email
-        #password
-        +Pengguna(idPengguna String, nama String, email String  password String)
-        +getIdPengguna()String
-        +setIdPengguna(idPengguna String)void
+#String idPengguna
+#String nama
+#String email
+#String password
++Pengguna(idPengguna: String, nama: String, email: String, password: String)
++getIdPengguna() String
++setIdPengguna(idPengguna: String) void
++getNama() String
++setNama(nama: String) void
++getEmail() String
++setEmail(email: String) void
++getPassword() String
++setPassword(password: String) void
++getInfoPengguna() String
 
     }
 
     class Mahasiswa {
-        +nim
-        +ajukanPeminjaman()
-        +lihatRiwayat()
-        +getInfoPengguna()
+        -String nim
+        +Mahasiswa(idPengguna: String, nama: String, email: String, password: String, nim: String)
+        +getNim() String
+        +setNim(nim: String) void
+        +ajukanPeminjaman() void
+        +lihatRiwayat() void
     }
 
     class Petugas {
-        +nip
-        +setujuiPeminjaman()
-        +tolakPeminjaman()
-        +catatPengembalian()
-        +getInfoPengguna()
+        -String nip
+        +Petugas(idPengguna: String, nama: String, email: String, password: String, nip: String)
+        +getNip() String
+        +setNip(nip: String) void
+        +setujuiPeminjaman(id: String) void
+        +tolakPeminjaman(id: String) void
+        +catatPengembalian(id: String) void
     }
 
     class Admin {
-        +kelolaAkun()
-        +tambahBarang()
-        +ubahBarang()
-        +hapusBarang()
-        +getInfoPengguna()
+        +Admin(idPengguna: String, nama: String, email: String, password: String)
+        +tambahBarang(b: Barang) void
+        +ubahBarang(b: Barang) void
+        +hapusBarang(id: String) void
+        +kelolaAkun() void
     }
 
     class Barang {
-        +idBarang
-        +namaBarang
-        +stok
-        +kondisi
-        +cekKetersediaan()
+        -String idBarang
+        -String namaBarang
+        -String kondisi
+        -int stok
+        +Barang(idBarang: String, namaBarang: String, kondisi: String, stok: int)
+        +getIdBarang() String
+        +setIdBarang(id: String) void
+        +getNamaBarang() String
+        +setNamaBarang(nama: String) void
+        +getKondisi() String
+        +setKondisi(kondisi: String) void
+        +getStok() int
+        +setStok(stok: int) void
+        +cekKetersediaan() boolean
     }
 
     class Kategori {
-        +idKategori
-        +namaKategori
+        -String idKategori
+        -String namaKategori
+        +Kategori(idKategori: String, namaKategori: String)
+        +getIdKategori() String
+        +setIdKategori(id: String) void
+        +getNamaKategori() String
+        +setNamaKategori(nama: String) void
+        +tambahKategori() void
+        +ubahKategori() void
     }
 
     class Peminjaman {
-        <<abstract>>
-        +prosesPeminjaman()
+        <<Abstract>>
+        #String idPeminjaman
+        #Date tanggalPeminjaman
+        +Peminjaman(idPeminjaman: String, tanggalPeminjaman: Date)
+        +getIdPeminjaman() String
+        +setIdPeminjaman(id: String) void
+        +getTanggalPeminjaman() Date
+        +setTanggalPeminjaman(tgl: Date) void
+        +prosesPeminjaman()* void
     }
 
     class PeminjamanBarang {
-        +idPeminjaman
-        +tanggalPinjam
-        +tanggalRencanaKembali
-        +status
-        +prosesPeminjaman()
+        -Date tanggalRencanaKembali
+        -String statusPeminjaman
+        +PeminjamanBarang(idPeminjaman: String, tanggalPeminjaman: Date, tanggalRencanaKembali: Date, statusPeminjaman: String)
+        +getTanggalRencanaKembali() Date
+        +setTanggalRencanaKembali(tgl: Date) void
+        +getStatusPeminjaman() String
+        +setStatusPeminjaman(status: String) void
+        +prosesPeminjaman() void
+        +setujuiPeminjaman() void
+        +tolakPeminjaman() void
     }
 
     class Pengembalian {
-        +idPengembalian
-        +tanggalPengembalian
-        +kondisiBarang
-        +periksaTanggal()
+        -String idPengembalian
+        -Date tanggalDikembalikan
+        -String kondisiBarangKembali
+        +Pengembalian(idPengembalian: String, tanggalDikembalikan: Date, kondisiBarangKembali: String)
+        +getIdPengembalian() String
+        +setIdPengembalian(id: String) void
+        +getTanggalDikembalikan() Date
+        +setTanggalDikembalikan(tgl: Date) void
+        +getKondisiBarangKembali() String
+        +setKondisiBarangKembali(kondisi: String) void
+        +catatPengembalian() void
+        +periksaTanggal() boolean
     }
 
     class Denda {
-        +idDenda
-        +jumlahDenda
-        +statusPembayaran
-        +TARIF_PER_HARI$
-        +hitungDenda()
-        +catatPembayaranDenda()
+        -String idDenda
+        -int jumlahHariTerlambat
+        -double nominalDenda
+        -String statusPembayaran
+        +Denda(idDenda: String, jumlahHariTerlambat: int, nominalDenda: double, statusPembayaran: String)
+        +getIdDenda() String
+        +setIdDenda(id: String) void
+        +getJumlahHariTerlambat() int
+        +setJumlahHariTerlambat(hari: int) void
+        +getNominalDenda() double
+        +setNominalDenda(nominal: double) void
+        +getStatusPembayaran() String
+        +setStatusPembayaran(status: String) void
+        +hitungDenda() double
+        +catatPembayaranDenda() void
+
     }
 
     class Laporan {
-        +cetakLaporan()
+        -String idLaporan
+        -String jenisLaporan
+        +Laporan(idLaporan: String, jenisLaporan: String)
+        +getIdLaporan() String
+        +setIdLaporan(id: String) void
+        +getJenisLaporan() String
+        +setJenisLaporan(jenis: String) void
+        +cetakLaporanPeminjaman() void
+        +cetakLaporanPengembalian() void
+        +cetakLaporanKeterlambatan() void
     }
 
     Authenticatable <|.. Pengguna
